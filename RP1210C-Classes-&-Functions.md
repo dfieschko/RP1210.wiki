@@ -55,6 +55,9 @@ This function is meant for internal use in message/protocol files; it's only pub
 # Classes
 ## RP1210Config
 Reads & stores Vendor API information. Child of ConfigParser. Use getAPINames() to get an RP1210 API name to feed to this class.   
+```python
+nexiq = RP1210Config("NULN2R32")
+```
 This class holds an instance of RP1210API for the given API name, which you can use to call RP1210 functions, e.g.:
 ```python
 nexiq = RP1210Config("NULN2R32")
