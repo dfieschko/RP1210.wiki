@@ -77,16 +77,15 @@ Example output:
 ```python
 >>> NULN2R32 - NEXIQ Technologies USB-Link 2
 ```
+### Class functions
+* getAPI()
+   * Returns RP1210API object that can be used to call RP1210 functions. You can also just access the api object directly.
+* isValid()
+   * Returns self.api_valid, which is set to False if config file can't be parsed or doesn't include VendorInformation.   
+   * This is a very basic check - a return value of True doesn't **absolutely** guarantee that the driver config file is valid and correct!
 
-### getAPI()
-Returns RP1210API object that can be used to call RP1210 functions. You can also just access the api object directly.
-
-### isValid()
-Returns self.api_valid, which is set to False if config file can't be parsed or doesn't include VendorInformation.   
-This is a very basic check - a return value of True does not absolutely guarantee that the driver config file is valid and correct!
-
-### Info functions
-These functions read specific fields from the API's config file. Unless otherwise specified, these functions will return empty strings/lists/etc if the field is not found.
+### Vendor information functions
+These functions read specific fields from the API's config file. Unless otherwise specified, these functions will return None or empty strings/lists/etc if the field is not found.
 * getName()
    * Returns 'Name' field from VendorInformation section.
    * Will return "(Vendor Name Missing)" if the 'Name' field isn't found.
@@ -98,7 +97,71 @@ These functions read specific fields from the API's config file. Unless otherwis
    * Returns 'Address2' field from VendorInformation section.
 * getState()
    * Returns 'State' field from VendorInformation section.
-   
+* getCountry()
+   * Returns 'Country' field from VendorInformation section.
+* getPostal()
+   * Returns 'Postal' field (zipcode) from VendorInformation section.
+* getTelephone()
+   * Returns 'Telephone' field from VendorInformation section.
+* getFax()
+   * Returns 'Fax' field from VendorInformation section.
+* getVendorURL()
+   * Returns the VendorURL field from VendorInformation section.
+
+### API information functions
+These functions read specific fields from the API's config file. Unless otherwise specified, these functions will return None or empty strings/lists/etc if the field is not found.
+* getVersion()
+   * Returns the 'Version' field from VendorInformation section.
+* getAutoDetectCapable()
+   * Returns the 'AutoDetectCapable' field from VendorInformation section (as bool).
+* getTimeStampWeight()
+   * Returns the 'TimeStampWeight' field in VendorInformation section (as float).
+* getMessageString()
+   * Returns the 'MessageString' field in VendorInformation section.
+* getErrorString()
+   * Returns the 'ErrorString' field in VendorInformation section.
+* getRP1210Version()
+   * Returns the 'RP1210' field in VendorInformation section.
+* getDebugLevel()
+   * Returns the 'DebugLevel' field in VendorInformation section.
+   * -1 = Debugging is not supported by this API.
+   * 0 = No debugging to be accomplished.
+   * 1 = Only Connect/Disconnect/Error Messages.
+   * 2 = Add RP1210 SendCommand calls.
+   * 3 = Add all sent Messages (with filtering).
+   * 4 = Add all Received Messages (with filtering).
+* getDebugFile()
+   * Returns the 'DebugFile' field in VendorInformation section.
+   * This represents the absolute path to the debug/log file.
+* getDebugMode()
+   * Returns the 'DebugMode' field in VendorInformation section.
+   * 0 = Overwrite (completely destroying previous contents)
+   * 1 = Append (write to the end of the file, keeping any previous contents)
+* getDebugFileSize()
+   * Returns the 'DebugFileSize' field in VendorInformation section.
+   * This represents the maximum size in kilobytes that the debug file should be.
+   * If this field is missing (and debug logging is enabled), it defaults to 1024 KB (1MB).
+   * Note that if DebugLevel = -1, there will be no logging even if you receive a value of 1024 from this function.
+* getNumberOfSessions()
+   * Returns the 'NumberOfRTSCTSSessions' field in VendorInformation section.
+   * 'NumberOfRTSCTSSessions' is an integer representing the number of concurrent RTS/CTS transport sessions that the API supports per client.
+* getCANFormatsSupported()
+   * Returns the 'CANFormatsSupported' list in VendorInformation section.
+   * These numbers correspond with the CAN Formats described in section 12 of the RP1210C documentation.
+* getJ1939FormatsSupported()
+   * Returns the 'J1939FormatsSupported' list in VendorInformation section.
+   * These numbers correspond with the J1939 Formats described in section 12 of the RP1210C documentation.
+* getCANAutoBaud()
+   * Returns the CANAutoBaud field in VendorInformation as bool.
+* autoBaudEnabled()
+   * Duplicate of CANAutoBaud() function.
+* getDeviceIDs()
+   * Returns list of DeviceIDs described in .ini file.
+* getProtocolNames()
+   * Returns a list of protocol Strings.
+* getProtocolIDs()
+   * Returns list of ProtocolIDs described in .ini file.
+
 
 ## RP1210API
 
