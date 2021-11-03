@@ -62,27 +62,28 @@ clientID = nexiq.api.ClientConnect(args)
 ```
 This class has functions for reading EVERY SINGLE data field defined in the RP1210C standard. As such, it is embarrassingly long.
 
-**Class functions:**
-
-### \_\_str\_\_()
-Returns a string that you'd typically put in a vendor selection box. Follows the suggested format from the RP1210C docs.
-* Format: "api_name - adapter_description"
-* Appends " - (drivers invalid)" if drivers failed to load.
-Example:
-```python
-nexiq = RP1210Config("NULN2R32")
-print(str(nexiq))
-```
-Example output:
-```python
->>> NULN2R32 - NEXIQ Technologies USB-Link 2
-```
 ### Class functions
+* \_\_str\_\_()
+   * Returns a string that you'd typically put in a vendor selection box. Follows the suggested format from the RP1210C docs.
+   * Format: "api_name - adapter_description"
+   * Appends " - (drivers invalid)" if drivers failed to load.
 * getAPI()
    * Returns RP1210API object that can be used to call RP1210 functions. You can also just access the api object directly.
 * isValid()
    * Returns self.api_valid, which is set to False if config file can't be parsed or doesn't include VendorInformation.   
    * This is a very basic check - a return value of True doesn't **absolutely** guarantee that the driver config file is valid and correct!
+* getDeviceIDs()
+   * Returns a list (of ints) of all of the DeviceIDs described in the .ini file for the API.
+* getDevice(deviceID)
+   * Returns an RP1210Device object parsed for the specified deviceID.
+* getDevices()
+   * Returns a list of RP1210Device objects - one for each device listed in the .ini file.
+* getProtocolIDs()
+   * Returns a list (of ints) of all of the ProtocolIDs described in the .ini file for the API.
+* getProtocolNames()
+   * Returns a list (of strings) of all the protocols described in the .ini file for the API.
+* getProtocols()
+   * Returns a list of RP1210Protocol objects - one for each protocol listed in the .ini file.
 
 ### Vendor information functions
 These functions read specific fields from the API's config file. Unless otherwise specified, these functions will return None or empty strings/lists/etc if the field is not found.
