@@ -5,16 +5,16 @@ DiagnosticMessage stores lamp codes (2 bytes) and Diagnostic Trouble Codes (n*4 
 
 ## DiagnosticMessage Properties
 Diagnostic Message properties are accessed directly. Modifying one property will automatically modify the others.
-### `DiagnosticMessage.data`
+### `data`
 - J1939 message data (type: `bytes`)
 - Doesn't include PGN, etc - only message data
 - First 2 bytes hold lamp codes
 - Subsequent n*4 bytes hold DTCs
-### `DiagnosticMessage.lamps`
+### `lamps`
 - Contains lamp codes (2 bytes) (type: `bytes`)
 - Byte 0 = MIL, RSL, AWL, and PL lamp codes (3 bits each)
 - Bytes 1 = proprietary
-### `DiagnosticMessage.codes`
+### `codes`
 - Contains list of DTC objects (type: `list[DTC]`)
 - Iterating over DiagnosticMessage will iterate over `codes`
 
@@ -29,40 +29,40 @@ DiagnosticMessage uses this method to generate its `codes` property. Therefore, 
 dtc_list = DiagnosticMessage.to_dtcs(j1939_msg_data)
 dtc_list = DiagnosticMessage(j1939_msg_data).codes
 ```
-### `DiagnosticMessage.num_dtcs`
+### `num_dtcs`
 TODO
 
-### `DiagnosticMessage.mil`
+### `mil`
 TODO
 
-### `DiagnosticMessage.rsl`
+### `rsl`
 TODO
 
-### `DiagnosticMessage.awl`
+### `awl`
 TODO
 
-### `DiagnosticMessage.pl`
+### `pl`
 TODO
 
 ## DiagnosticMessage Magic Methods
 TODO
-### `DiagnosticMessage.__getitem__`
+### `__getitem__`
 TODO
-### `DiagnosticMessage.__setitem__`
+### `__setitem__`
 TODO
-### `DiagnosticMessage.__iadd__`
+### `__iadd__`
 TODO
-### `DiagnosticMessage.__bytes__`
+### `__bytes__`
 TODO
-### `DiagnosticMessage.__int__`
+### `__int__`
 TODO
-### `DiagnosticMessage.__str__`
+### `__str__`
 TODO
-### `DiagnosticMessage.__len__`
+### `__len__`
 TODO
-### `DiagnosticMessage.__bool__`
+### `__bool__`
 TODO
-### `DiagnosticMessage.__eq__`
+### `__eq__`
 TODO
 
 ## DiagnosticMessage Examples
