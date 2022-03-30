@@ -41,6 +41,29 @@ TODO
 ### `DiagnosticMessage.awl`
 TODO
 
+### `DiagnosticMessage.pl`
+TODO
+
+## DiagnosticMessage Magic Methods
+TODO
+### `DiagnosticMessage.__getitem__`
+TODO
+### `DiagnosticMessage.__setitem__`
+TODO
+### `DiagnosticMessage.__iadd__`
+TODO
+### `DiagnosticMessage.__bytes__`
+TODO
+### `DiagnosticMessage.__int__`
+TODO
+### `DiagnosticMessage.__str__`
+TODO
+### `DiagnosticMessage.__len__`
+TODO
+### `DiagnosticMessage.__bool__`
+TODO
+### `DiagnosticMessage.__eq__`
+TODO
 
 ## DiagnosticMessage Examples
 ### Initializing DiagnosticMessage
@@ -103,5 +126,7 @@ while True:
          print("Amber Warning Lamp on!")
       if dm1_msg.pl(): # 3-bit code
          print("Protection Lamp on!")
-
 ```
+
+# J1939.DTC Class
+TODO
