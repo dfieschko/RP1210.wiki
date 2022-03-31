@@ -44,7 +44,7 @@ The lamp code functions return 3-bit lamp codes corresponding with the lamp they
 - `pl()`: Protection Lamp
 
 ## Magic Methods
-**`__getitem__` and `__setitem__`**  
+### `__getitem__` and `__setitem__`
 These allow a DiagnosticMessage object to be treated like a list of DTCs, which makes it convenient to process the meat of a diagnostic message. Accessing `DiagnosticMessage` as a list has the same effect as accessing the `DiagnosticMessage.code` property.
 ```python
 dm1_msg = DiagnosticMessage(j1939_data)
@@ -56,13 +56,13 @@ for dtc in dm1_msg:
    process_dtc(dtc)
 ```
 
-**`__iadd__`**  
+### `__iadd__`
 This allows you to use the `+=` operator to directly add DTCs to a DiagnosticMessage's `codes` list.
 ```python
 dm1_msg += DTC(dtc_data)
 ```
 
-**`__bytes__`**  
+### `__bytes__`
 Allows a DiagnosticMessage object to be converted to bytes (returns `data` property). This allows a DiagnosticMessage object to be used as the `data` parameter for `J1939Message` objects.
 ```python
 msg_data = bytes(dm1_msg) # is equivalent to:
@@ -71,19 +71,19 @@ msg_data = dm1_msg.data
 j1939_msg = J1939Message(pgn=0xFECA, pri=6, sa=0xF9, da=0xBC, data=dm1_msg)
 ```
 
-**`__int__`**  
+### `__int__`
 `int(DiagnosticMessage)` will return an integer representation of the `data` property.
 
-**`__str__`**  
+### `__str__`
 `str(DiagnosticMessage)` will return a str representation of the `data` property (mostly useful for `print` statements, etc).
 
-**`__len__`**  
+### `__len__`
 `len(DiagnosticMessage)` will return the number of DTCs contained in the DiagnosticMessage object. It's like this to preserve consistency with `__getitem__` and `__setitem__`.
 
-**`__bool__`**  
+### `__bool__`
 DiagnosticMessage objects will evaluate to `True` if they contain DTCs, or `False` if they don't.
 
-**`__eq__`**  
+### `__eq__`
 Directly compares `data` property with another DiagnosticMessage or bytes.
 
 ## DiagnosticMessage Examples
