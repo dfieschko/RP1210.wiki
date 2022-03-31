@@ -3,23 +3,27 @@ This package includes some tools for parsing and generating J1939 diagnostic mes
 # J1939.DiagnosticMessage Class
 DiagnosticMessage stores lamp codes (2 bytes) and Diagnostic Trouble Codes (n*4 bytes), and can be used to either parse diagnostic messages you've received or to generate diagnostic messages to transmit.
 
-## DiagnosticMessage Properties
+## Properties
 Diagnostic Message properties are accessed directly. Modifying one property will automatically modify the others.
+
 ### `data`
 - J1939 message data (type: `bytes`)
 - Doesn't include PGN, etc - only message data
 - First 2 bytes hold lamp codes
 - Subsequent n*4 bytes hold DTCs
+
 ### `lamps`
 - Contains lamp codes (2 bytes) (type: `bytes`)
 - Byte 0 = MIL, RSL, AWL, and PL lamp codes (3 bits each)
 - Bytes 1 = proprietary
+
 ### `codes`
 - Contains list of DTC objects (type: `list[DTC]`)
 - Iterating over DiagnosticMessage will iterate over `codes`
 
-## DiagnosticMessage Methods
-### `DiagnosticMessage.to_dtcs`
+## Methods
+### `to_dtcs(data : bytes) -> list[DTC]`
+
 Parses given J1939 message data (type:`bytes`) into a list of DTCs (diagnostic trouble codes) (type: `list[DTC]`). This is a static method, so you don't need to initialize a DiagnosticMessage class to use it.
 - param `data` (`bytes`): J1939 message data
 - returns list of DTCs parsed from message data (`list[DTC]`)
@@ -29,22 +33,17 @@ DiagnosticMessage uses this method to generate its `codes` property. Therefore, 
 dtc_list = DiagnosticMessage.to_dtcs(j1939_msg_data)
 dtc_list = DiagnosticMessage(j1939_msg_data).codes
 ```
-### `num_dtcs`
-TODO
+### `num_dtcs() -> int`
+num_dtcs() returns the number of DTCs contained in the DiagnosticMessage. This is equivalent to `len(DiagnosticMessage.codes)`.
 
-### `mil`
-TODO
+### Lamp Codes - `mil()`, `rsl()`, `awl()`, `pwl() -> int`
+The lamp code functions return 3-bit lamp codes corresponding with the lamp they represent (as ints). These are stored in byte 0 of the class's `lamps` property. There are four Lamp Code functions, each of which has four possible states: Lamp OFF, Lamp ON, Lamp Flashing 1 Hz, and Lamp Flashing 2 Hz.
+- `mil()`: Malfunction Indicator Lamp
+- `rsl()`: Red Stop Lamp
+- `awl()`: Amber Warning Lamp
+- `pl()`: Protection Lamp
 
-### `rsl`
-TODO
-
-### `awl`
-TODO
-
-### `pl`
-TODO
-
-## DiagnosticMessage Magic Methods
+## Magic Methods
 TODO
 ### `__getitem__`
 TODO
