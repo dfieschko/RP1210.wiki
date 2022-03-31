@@ -68,7 +68,7 @@ Allows a DiagnosticMessage object to be converted to bytes (returns `data` prope
 msg_data = bytes(dm1_msg) # is equivalent to:
 msg_data = dm1_msg.data
 
-j1939_msg = J1939Message(pgn=0xFECA, pri=6, sa=0xF9, da=0xBC, data=dm1_msg)
+j1939_msg = J1939Message(pgn=0xFECA, pri=6, sa=0xF9, data=dm1_msg)
 ```
 
 ### `__int__`
@@ -89,19 +89,42 @@ Directly compares `data` property with another DiagnosticMessage or bytes.
 ## DiagnosticMessage Examples
 ### Initializing DiagnosticMessage
 ```python
-#TODO
+msg_data = rp1210_client.rx()
+# initialize from J1939Message
+dm1_msg = DiagnosticMessage(J1939Message(msg_data))
+# initialize directly from message data
+dm1_msg = DiagnosticMessage(msg_data)
+# create your own
+dm1_msg = DiagnosticMessage()
+... # add DTCs, modify lamp codes, etc
 ```
 ### Reading Diagnostic Trouble Codes
 ```python
-#TODO
+# access dtcs through codes property:
+dtc_list = dm1_msg.codes # where dm1_msg is instance of DiagnosticMessage
+# iterate through DTCs directly:
+for dtc in dm1_msg:
+   process_dtc(dtc)
 ```
 ### Reading Lamp Codes
 ```python
-#TODO
+# where dm1_msg is instance of DiagnosticMessage:
+malfunction_indicator_code = dm1_msg.mil()
+red_stop_lamp_code = dm1_msg.rsl()
+amber_warning_lamp_code = dm1_msg.awl()
+protection_lamp_code = dm1_msg.pl()
 ```
 ### Generating Diagnostic Messages
 ```python
-#TODO
+dtc1 = DTC(spn=423, fmi=12, oc=80)
+dtc2 = DTC(spn=100, fmi=1, oc=2)
+
+dm1_msg = DiagnosticMessage() # init
+dm1_msg += dtc1 # add DTCs
+dm1_msg += dtc2
+
+j1939_msg = J1939Message(pgn=0xFECA, pri=6, sa=0xF9, data=dm1_msg)
+rp1210_client.tx(j1939_msg)
 ```
 ### Minimal Working Example
 ```python
