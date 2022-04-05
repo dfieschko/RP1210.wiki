@@ -147,7 +147,7 @@ while True:
    j1939_msg = J1939Message(data_bytes)
 
    # Process DM1s
-   if j1939_msg.isDM1():
+   if j1939_msg.pgn == 0xFECA:
       # init DiagnosticMessage
       dm1_msg = DiagnosticMessage(j1939_msg)  # init with J1939Message
       dm1_msg = DiagnosticMessage(data_bytes) # OR init with data directly from ReadMessage
