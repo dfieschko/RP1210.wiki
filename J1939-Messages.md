@@ -28,6 +28,9 @@ your RP1210 adapter drivers will format the message for you (or just use the `J1
 
 ## `toJ1939Request`
 Calls and returns `toJ1939Message()` with PGN = 0x00EA00 (with Destination Address set from `da` param). Will automatically size message size to 3 if `size = 3` param is left to its default value.
+```python
+toJ1939Request(pgn_requested, sa, da = 255, pri = 6, size = 3) -> bytes
+```
 
 ## `getJ1939ProtocolString`
 TODO
