@@ -173,4 +173,46 @@ while True:
 ```
 
 # J1939.DTC Class
-TODO
+Diagnostic Trouble Codes (DTCs) reported in a DiagnosticMessage are each composed of four bytes and contain integer values for a fault's SPN (Suspect Parameter Number), FMI (Failure Mode Identifier), and Occurrence Count (OC). The class `J9139.DTC` can be used to parse or generate these codes.
+
+## Properties
+DTC properties are accessed directly. Modifying one property will automatically modify the others.
+### `data`
+- DTC data, composed of 4 bytes (type: `bytes`)
+- Contains data for `spn`, `fmi`, and `oc` (and `cm()`).
+### `spn`
+- Suspect Parameter Number (type: `int`)
+- 19 bits, making up bytes 0, 1, and part of byte 2.
+### `fmi`
+- Failure Mode Identifier (type: `int`)
+- 5 bits, making up part of byte 2.
+### `oc`
+- Occurrence Count (type: `int`)
+- 8 bits, making up byte 3.
+
+## Methods
+### `cm() -> int`
+- Returns Conversion Method bit as int.
+- Will be 0 in most cases.
+
+## Magic Methods
+### `__getitem__` and `__setitem__`
+These allow a `DTC` object's `data` property to be accessed and modified directly by treating `DTC` as a list of bytes.
+### `__iadd__`
+Allows `oc` (Occurrence Count) to be incremented by incrementing `DTC` object directly.
+```python
+dtc = DTC(spn=10, fmi=10, oc=20)
+dtc += 1 # OC will now be 21
+```
+### `__bytes__`
+Allows a DTC object to be converted to bytes (returns data property).
+### `__int__`
+`int(DTC)` will return an integer representation of the `data` property.
+### `__str__`
+`str(DTC)` will return a str representation of the `data` property (mostly useful for `print` statements, etc).
+### `__len__`
+Returns `len(DTC.data)`.
+### `__eq__`
+Directly compares `data` property with another DTC or bytes.
+### `__bool__`
+`DTC` will evaluate to `True` if it contains information, or `False` if it doesn't.
