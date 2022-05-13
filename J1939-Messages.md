@@ -32,12 +32,6 @@ Calls and returns `toJ1939Message()` with PGN = 0x00EA00 (with Destination Addre
 toJ1939Request(pgn_requested, sa, da = 255, pri = 6, size = 3) -> bytes
 ```
 
-## `getJ1939ProtocolString`
-TODO
-
-## `getJ1939ProtocolDescription`
-TODO
-
 # J1939Message Class
 TODO
 
