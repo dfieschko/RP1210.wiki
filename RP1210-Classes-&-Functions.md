@@ -171,14 +171,22 @@ These functions read specific fields from the API's config file. Unless otherwis
 Once `RP1210API` is initialized with an API name (e.g. `NULN2R32` for NexIQ USB-Link 2), the API's C functions can be accessed through the instance of `RP1210API`. Classes like `RP1210Client` contain a list of `RP1210API` instances that individually load API DLLs for access through Python.
 
 ### RP1210API Interface Functions
-#### `ClientConnect`
-Attempts to connect to an RP1210 adapter by calling `RP1210_ClientConnect`. Returns `ClientID`. 0 to 127 means connection was successful; >127 means it failed. Use RP1210.py function `translateClientID()` to translate `ClientID` into an error message.
+#### `RP1210API.ClientConnect`
+Attempts to connect to an RP1210 adapter by calling `RP1210_ClientConnect`. Returns `ClientID`. 0 to 127 means connection was successful; >127 means it failed. Use function [translateErrorCode()](https://github.com/dfieschko/RP1210/wiki/RP1210-Classes-&-Functions#translateerrorcode) to translate `ClientID` into an error message.
+
+`ClientID` is used in other API functions to tell the drivers which client instance to interact with. `RP1210Client` handles this automatically, but if you're interacting with `RP1210API` directly you'll want to save `ClientID` for use in those functions.
 
 **Params:**
 1. `DeviceID` (int) - Determines which adapter to connect to (use functions in `RP1210Client` to get IDs).
 2. `Protocol` (bytestring) - Tells the adapter which protocol, baud, and other parameters to connect with (e.g. `b"J1939:Baud=500"`).
-3. `TxBufferSize` (int) - Sets size of transmit buffer. Defaults to 8000 bytes.
-4. `RcvBufferSize` (int) - Sets size of receive buffer. Defaults to 8000 bytes.
+3. `TxBufferSize` (int) - Sets the size of the transmit buffer. Defaults to 8000 bytes.
+4. `RcvBufferSize` (int) - Sets the size of the receive buffer. Defaults to 8000 bytes.
+
+#### `RP1210API.ClientDisconnect`
+Calls `RP1210_ClientDisconnect` to disconnect client w/ specified ClientID from adapter. Returns 0 if successful, or >127 if it failed. Use function [translateErrorCode()](https://github.com/dfieschko/RP1210/wiki/RP1210-Classes-&-Functions#translateerrorcode) to translate the return value to an error message.
+
+**Params:**
+1. `ClientID` (int) - ClientID to disconnect from.
 
 ## RP1210Device
 
