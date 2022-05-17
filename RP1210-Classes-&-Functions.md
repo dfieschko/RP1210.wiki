@@ -168,6 +168,17 @@ These functions read specific fields from the API's config file. Unless otherwis
 
 
 ## RP1210API
+Once `RP1210API` is initialized with an API name (e.g. `NULN2R32` for NexIQ USB-Link 2), the API's C functions can be accessed through the instance of `RP1210API`. Classes like `RP1210Client` contain a list of `RP1210API` instances that individually load API DLLs for access through Python.
+
+### RP1210API Interface Functions
+#### `ClientConnect`
+Attempts to connect to an RP1210 adapter by calling `RP1210_ClientConnect`. Returns `ClientID`. 0 to 127 means connection was successful; >127 means it failed. Use RP1210.py function `translateClientID()` to translate `ClientID` into an error message.
+
+**Params:**
+1. `DeviceID` (int) - Determines which adapter to connect to (use functions in `RP1210Client` to get IDs).
+2. `Protocol` (bytestring) - Tells the adapter which protocol, baud, and other parameters to connect with (e.g. `b"J1939:Baud=500"`).
+3. `TxBufferSize` (int) - Sets size of transmit buffer. Defaults to 8000 bytes.
+4. `RcvBufferSize` (int) - Sets size of receive buffer. Defaults to 8000 bytes.
 
 ## RP1210Device
 
