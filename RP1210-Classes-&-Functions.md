@@ -188,6 +188,22 @@ Calls `RP1210_ClientDisconnect` to disconnect client w/ specified ClientID from 
 **Params:**
 1. `ClientID` (int) - ClientID to disconnect from.
 
+#### `RP1210API.SendMessage`
+Calls `RP1210_SendMessage` to send a message to the databus your adapter is connected to. Use a Message class provided with this package (e.g. [J1939Message](https://github.com/dfieschko/RP1210/wiki/J1939-Messages#j1939message-class) for J1939 messages) to generate the message. Or just do it yourself, I'm not the boss of you.
+
+**Params:**
+1. `ClientID` (int) - ClientID returned by `ClientConnect`.
+2. `ClientMessage` (bytes) - The message you want to send. Classes like `J1939Message` evaluate as bytes and can be used for this argument.
+3. `MessageSize` (int) - The number of bytes in `ClientMessage`. Will default to `len(ClientMessage)`.
+
+#### `RP1210API.ReadMessage`
+Calls `RP1210_ReadMessage` to read a message from the databus. The message - plus four timestamp bytes - is placed in `RxBuffer`, and this function will return the number of bytes that were read (including 4 bytes for leading timestamp). If an error is encountered, the return value will instead be a negative number that can be translated to an error message via [translateErrorCode()](https://github.com/dfieschko/RP1210/wiki/RP1210-Classes-&-Functions#translateerrorcode).
+
+**Params:**
+1. `ClientID` (int) - ClientID returned by `ClientConnect`.
+2. `RxBuffer` (bytes) - Buffer to write the message into.
+3. `BufferSize` (int) - Size of buffer. Will default to `len(RxBuffer)`.
+
 ## RP1210Device
 
 ## RP1210Protocol
