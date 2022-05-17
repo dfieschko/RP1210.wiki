@@ -1,7 +1,7 @@
-This page covers all of the functions and classes in RP1210C.py, which can be accessed directly through the RP1210 package.
+This page covers all of the functions and classes in RP1210.py, which can be accessed directly through the RP1210 package.
 
 ```python3
-from RP1210 import RP1210Config, RP1210API
+from RP1210 import RP1210Config, RP1210API, RP1210Client, ...
 ```
 
 # Functions
