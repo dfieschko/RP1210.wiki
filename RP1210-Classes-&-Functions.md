@@ -211,6 +211,15 @@ Calls `RP1210_ReadMessage` to read a message from the databus, and returns the m
 1. `ClientID` (int) - ClientID returned by `ClientConnect`.
 2. `BufferSize` (int) - Size of RxBuffer. Will default to 256.
 
+#### `SendCommand`
+Calls `RP1210_SendCommand`. You really want to read the RP1210C documentation for this one.
+        
+**Params:**
+1. `CommandNumber` (int) - the ID of the command you want executed.
+2. `ClientID` (int) - ClientID returned by `ClientConnect`.
+3. `ClientCommand` (bytes) - Data to be sent along with `CommandNumber`.
+4. `MessageSize` (int) - Number of bytes in `ClientCommand`. Defaults to `len(ClientCommand)`.
+
 #### `ReadVersion`
 `RP1210_ReadVersion` function in all its glory. Provide it with four buffers via `create_string_buffer(16)`. This function will overwrite each buffer with whatever it reads from the DLL.
 
@@ -235,9 +244,9 @@ This is an RP1210C function and may not be supported by some adapters. In that c
 
 **Params:**
 1. `ClientID` (int) - ClientID returned by `ClientConnect`.
-1. `APIVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
-2. `DLLVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
-3. `FWVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
+2. `APIVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
+3. `DLLVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
+4. `FWVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
 
 #### `ReadDetailedVersionDirect`
 Similarly to `ReadVersionDirect`, this function generates its own buffers and returns API, DLL, and firmware versions as a tuple of three strings: `(api_version, dll_version, fw_version)`.
@@ -252,6 +261,25 @@ If `RP1210_GetErrorMsg` fails, this function will automatically translate the co
 
 **Params:**
 1. `ErrorCode` (int) - the error code you want to translate.
+
+#### `GetHardwareStatus`
+Calls `RP1210_GetHardwareStatus` and places the result in `ClientInfoBuffer`. Returns an error code. Use create_str_buffer() to create the buffer. `ClientInfoBuffer` size must be in the range of 16 to 64, and must be a multiple of 2.
+
+You can also just use `GetHardwareStatusDirect()` and not worry about buffers.
+
+**Params:**
+1. `ClientID` (int) - ClientID returned by `ClientConnect`.
+2. `ClientInfoBuffer` (bytes) - Buffer for hardware status.
+3. `BufferSize` (int) - The size of `ClientInfoBuffer`. Defaults to `len(ClientInfoBuffer)`.
+
+#### `GetHardwareStatusDirect`
+Calls GetHardwareStatus and returns the result directly.
+
+`BufferSize` must range between 16 and 64, and must be a multiple of 2. Leave `BufferSize` blank to default to 64.
+
+**Params:**
+1. `ClientID` (int) - ClientID returned by `ClientConnect`.
+2. `BufferSize` (int) - The size of `ClientInfoBuffer`. Defaults to 64.
 
 ## RP1210Device
 
