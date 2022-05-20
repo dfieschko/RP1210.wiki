@@ -316,8 +316,46 @@ and devices.
     - Set device index with `setDeviceIndex()`. This is NOT deviceID!
     - If you have a vendor name but not index, use `getVendorIndex(api_name)` to find the index.
 
+### Functions
+* populate()
+   * Populates vendors from RP121032.ini. Initializes an RP1210Config object for each vendor name that is found. This function is called in __init__().
+* getList() -> list[RP1210Config]
+   * Returns list of stored RP1210Config objects (e.g. list of vendors).
+* getVendorList() -> list[RP1210Config]
+   * Copy of `getList()`.
+* getAPI() -> RP1210API
+   * Returns `RP1210API` object indicated by current vendor index and device index.
+* numVendors() -> int
+   * Returns number of vendors stored in vendor list.
+* numDevices() -> int
+   * Returns number of devices supported by current vendor.
+* setVendorIndex()
+   * Set index of current vendor.
+* setVendor()
+   * Sets current vendor by api_name (e.g. NULN2R32).
+* setDeviceIndex()
+   * Sets index of current device.
+* setDevice()
+   * Sets current device to device matching deviceID.
+* getDeviceIndex() -> int
+   * Returns index of device matching deviceID. Returns 0 (start of list) if no match is found.
+* getVendor() -> RP1210Config
+   * Returns RP1210Config object in vendor list at specified index.
+* getVendorIndex() -> int
+   * Returns index of vendor in list that matches given api name.
+* getCurrentVendor() -> RP1210Config
+   * Returns RP1210Config object pointed to by vendor_index.
+* getVendorName() -> str
+   * Returns 'Name' field from currently selected vendor's VendorInformation.
+* getCurrentDevice() -> RP1210Device
+   * Returns RP1210Device object pointed to by device_index.
+* getDeviceID() -> int
+   * Returns DeviceID of current device.
+
 # Constants
 ## RP1210_ERRORS (dict)
+This dict contains a string for each error code documented in RP1210C.pdf, as well as a couple that are vendor-specific.
 
 ## RP210_COMMANDS (dict)
+This dict contains a string for each RP1210 command code.
 
