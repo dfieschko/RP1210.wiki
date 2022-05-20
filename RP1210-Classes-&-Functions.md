@@ -170,8 +170,8 @@ These functions read specific fields from the API's config file. Unless otherwis
 ## RP1210API
 Once `RP1210API` is initialized with an API name (e.g. `NULN2R32` for NexIQ USB-Link 2), the API's C functions can be accessed through the instance of `RP1210API`. Classes like `RP1210Client` contain a list of `RP1210API` instances that individually load API DLLs for access through Python.
 
-### RP1210API Interface Functions
-#### `RP1210API.ClientConnect`
+### RP1210 Functions
+#### `ClientConnect`
 Attempts to connect to an RP1210 adapter by calling `RP1210_ClientConnect`. Returns `ClientID`. 0 to 127 means connection was successful; >127 means it failed. Use function [translateErrorCode()](https://github.com/dfieschko/RP1210/wiki/RP1210-Classes-&-Functions#translateerrorcode) or `RP1210API.GetErrorMsg()` to translate `ClientID` into an error message.
 
 `ClientID` is used in other API functions to tell the drivers which client instance to interact with. `RP1210Client` handles this automatically, but if you're interacting with `RP1210API` directly you'll want to save `ClientID` for use in those functions.
@@ -182,13 +182,13 @@ Attempts to connect to an RP1210 adapter by calling `RP1210_ClientConnect`. Retu
 3. `TxBufferSize` (int) - Sets the size of the transmit buffer. Defaults to 8000 bytes.
 4. `RcvBufferSize` (int) - Sets the size of the receive buffer. Defaults to 8000 bytes.
 
-#### `RP1210API.ClientDisconnect`
+#### `ClientDisconnect`
 Calls `RP1210_ClientDisconnect` to disconnect client w/ specified ClientID from adapter. Returns 0 if successful, or >127 if it failed. Use function [translateErrorCode()](https://github.com/dfieschko/RP1210/wiki/RP1210-Classes-&-Functions#translateerrorcode) or `RP1210API.GetErrorMsg()` to translate the return value to an error message.
 
 **Params:**
 1. `ClientID` (int) - ClientID to disconnect from.
 
-#### `RP1210API.SendMessage`
+#### `SendMessage`
 Calls `RP1210_SendMessage` to send a message to the databus your adapter is connected to. Use a Message class provided with this package (e.g. [J1939Message](https://github.com/dfieschko/RP1210/wiki/J1939-Messages#j1939message-class) for J1939 messages) to generate the message. Or just do it yourself, I'm not the boss of you.
 
 **Params:**
@@ -196,7 +196,7 @@ Calls `RP1210_SendMessage` to send a message to the databus your adapter is conn
 2. `ClientMessage` (bytes) - The message you want to send. Classes like `J1939Message` evaluate as bytes and can be used for this argument.
 3. `MessageSize` (int) - The number of bytes in `ClientMessage`. Will default to `len(ClientMessage)`.
 
-#### `RP1210API.ReadMessage`
+#### `ReadMessage`
 Calls `RP1210_ReadMessage` to read a message from the databus. The message - plus four timestamp bytes - is placed in `RxBuffer`, and this function will return the number of bytes that were read (including 4 bytes for leading timestamp). If an error is encountered, the return value will instead be a negative number that can be translated to an error message via [translateErrorCode()](https://github.com/dfieschko/RP1210/wiki/RP1210-Classes-&-Functions#translateerrorcode) or `RP1210API.GetErrorMsg()`.
 
 **Params:**
@@ -204,14 +204,14 @@ Calls `RP1210_ReadMessage` to read a message from the databus. The message - plu
 2. `RxBuffer` (bytes) - Buffer to write the message into.
 3. `BufferSize` (int) - Size of buffer. Will default to `len(RxBuffer)`.
 
-#### `RP1210API.ReadDirect`
+#### `ReadDirect`
 Calls `RP1210_ReadMessage` to read a message from the databus, and returns the message as bytes. This is similar to [RP1210API.ReadMessage](https://github.com/dfieschko/RP1210/wiki/RP1210-Classes-&-Functions#rp1210apireadmessage), except it generates and returns its own buffer, eliminating that extra step for you, the user.
 
 **Params:**
 1. `ClientID` (int) - ClientID returned by `ClientConnect`.
 2. `BufferSize` (int) - Size of RxBuffer. Will default to 256.
 
-#### `RP1210API.ReadVersion`
+#### `ReadVersion`
 `RP1210_ReadVersion` function in all its glory. Provide it with four buffers via `create_string_buffer(16)`. This function will overwrite each buffer with whatever it reads from the DLL.
 
 Usage of `ReadVersionDirect()` instead of this function is recommended.
@@ -222,13 +222,13 @@ Usage of `ReadVersionDirect()` instead of this function is recommended.
 3. `APIMajorVersionBuffer` (bytes) - initialize with `create_string_buffer(16)`
 4. `APIMinorVersionBuffer` (bytes) - initialize with `create_string_buffer(16)`
 
-#### `RP1210API.ReadVersionDirect`
+#### `ReadVersionDirect`
 Calls `RP1210_ReadVersion` and returns a tuple of two strings: `(dll_version, api_version)`. Both strings will consist of a major and minor version, e.g. `dll_version == "3.1"`.
 
 **Params:**
 1. `BufferSize` (int) - Size of string buffers. Defaults to 16.
 
-#### `RP1210API.ReadDetailedVersion`
+#### `ReadDetailedVersion`
 Calls `RP1210_ReadDetailedVersion`, which is similar to `RP1210_ReadVersion`, but communicates with the RP1210 adapter to return the adapter's firmware version. Provide it with three buffers via `create_string_buffer(17)`. This function will overwrite each buffer with whatever it reads from the DLL.
 
 This is an RP1210C function and may not be supported by some adapters. In that case, this function will return error code 128 and leave the input buffers unchanged.
@@ -239,13 +239,13 @@ This is an RP1210C function and may not be supported by some adapters. In that c
 2. `DLLVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
 3. `FWVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
 
-#### `RP1210API.ReadDetailedVersionDirect`
+#### `ReadDetailedVersionDirect`
 Similarly to `ReadVersionDirect`, this function generates its own buffers and returns API, DLL, and firmware versions as a tuple of three strings: `(api_version, dll_version, fw_version)`.
 
 **Params:**
 1. `ClientID` (int) - ClientID returned by `ClientConnect`.
 
-#### `RP1210API.GetErrorMsg`
+#### `GetErrorMsg`
 Calls `RP1210_GetErrorMsg` and returns 'a textual representation of the last error code that occurred by that client in an application.' Provide it with an error code (e.g. like the one you can get in place of ClientID), and it'll return a string describing the error. This is similar to the `RP1210.translateErrorCode()` function provided by this package.
 
 If `RP1210_GetErrorMsg` fails, this function will automatically translate the code it returns (generally `"ERR_CODE_NOT_FOUND"`).
