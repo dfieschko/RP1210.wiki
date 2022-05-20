@@ -231,7 +231,7 @@ Calls `RP1210_ReadVersion` and returns a tuple of two strings: `(dll_version, ap
 #### `RP1210API.ReadDetailedVersion`
 Calls `RP1210_ReadDetailedVersion`, which is similar to `RP1210_ReadVersion`, but communicates with the RP1210 adapter to return the adapter's firmware version. Provide it with three buffers via `create_string_buffer(17)`. This function will overwrite each buffer with whatever it reads from the DLL.
 
-This is an RP1210C function, and may not be supported by some adapters. In that case, this function will return error code 128 and leave the input buffers unchanged.
+This is an RP1210C function and may not be supported by some adapters. In that case, this function will return error code 128 and leave the input buffers unchanged.
 
 **Params:**
 1. `ClientID` (int) - ClientID returned by `ClientConnect`.
@@ -239,6 +239,19 @@ This is an RP1210C function, and may not be supported by some adapters. In that 
 2. `DLLVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
 3. `FWVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
 
+#### `RP1210API.ReadDetailedVersionDirect`
+Similarly to `ReadVersionDirect`, this function generates its own buffers and returns API, DLL, and firmware versions as a tuple of three strings: `(api_version, dll_version, fw_version)`.
+
+**Params:**
+1. `ClientID` (int) - ClientID returned by `ClientConnect`.
+
+#### `RP1210API.GetErrorMsg`
+Calls `RP1210_GetErrorMsg` and returns 'a textual representation of the last error code that occurred by that client in an application.' Provide it with an error code (e.g. like the one you can get in place of ClientID), and it'll return a string describing the error. This is similar to the `RP1210.translateErrorCode()` function provided by this package.
+
+If `RP1210_GetErrorMsg` fails, this function will automatically translate the code it returns (generally `"ERR_CODE_NOT_FOUND"`).
+
+**Params:**
+1. `ErrorCode` (int) - the error code you want to translate.
 
 ## RP1210Device
 
