@@ -216,10 +216,28 @@ Calls `RP1210_ReadMessage` to read a message from the databus, and returns the m
 
 Usage of `ReadVersionDirect()` instead of this function is recommended.
 
+**Params:**
+1. `DLLMajorVersionBuffer` (bytes) - initialize with `create_string_buffer(16)`
+2. `DLLMinorVersionBuffer` (bytes) - initialize with `create_string_buffer(16)`
+3. `APIMajorVersionBuffer` (bytes) - initialize with `create_string_buffer(16)`
+4. `APIMinorVersionBuffer` (bytes) - initialize with `create_string_buffer(16)`
+
 #### `RP1210API.ReadVersionDirect`
-Calls `RP1210_ReadVersion` and returns a tuple of two strings: `(dll_version, api_version)`.
+Calls `RP1210_ReadVersion` and returns a tuple of two strings: `(dll_version, api_version)`. Both strings will consist of a major and minor version, e.g. `dll_version == "3.1"`.
 
+**Params:**
+1. `BufferSize` (int) - Size of string buffers. Defaults to 16.
 
+#### `RP1210API.ReadDetailedVersion`
+Calls `RP1210_ReadDetailedVersion`, which is similar to `RP1210_ReadVersion`, but communicates with the RP1210 adapter to return the adapter's firmware version. Provide it with three buffers via `create_string_buffer(17)`. This function will overwrite each buffer with whatever it reads from the DLL.
+
+This is an RP1210C function, and may not be supported by some adapters. In that case, this function will return error code 128 and leave the input buffers unchanged.
+
+**Params:**
+1. `ClientID` (int) - ClientID returned by `ClientConnect`.
+1. `APIVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
+2. `DLLVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
+3. `FWVersionBuffer` (bytes) - initialize with `create_string_buffer(17)`
 
 
 ## RP1210Device
