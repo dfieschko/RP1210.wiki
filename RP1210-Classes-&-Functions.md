@@ -300,6 +300,22 @@ Calls GetHardwareStatus and returns the result directly.
 
 ## RP1210Protocol
 
+## RP1210VendorList
+This class serves as a backbone for `RP1210Client`, and isn't covered in as much detail as it should on this page.
+
+`RP1210VendorList` loads and stores a list of all RP1210 adapter vendors specified in RP121032.ini (each vendor
+gets its own RP1210Config object).
+    
+Also points to a specific RP1210Config and a device within that RP1210Config. This feature is
+intended to be used with a couple of combo boxes that allow for the selection of RP1210 vendors
+and devices.
+
+- Access the RP1210Config object that is currently being pointed to with `getVendor()`.
+- Access the RP1210API object that is currently being pointed to with with `getAPI()`.
+- Set vendor index with `setVendorIndex()`.
+    - Set device index with `setDeviceIndex()`. This is NOT deviceID!
+    - If you have a vendor name but not index, use `getVendorIndex(api_name)` to find the index.
+
 # Constants
 ## RP1210_ERRORS (dict)
 
