@@ -168,7 +168,22 @@ These functions read specific fields from the API's config file. Unless otherwis
 
 
 ## RP1210API
-Once `RP1210API` is initialized with an API name (e.g. `NULN2R32` for NexIQ USB-Link 2), the API's C functions can be accessed through the instance of `RP1210API`. Classes like `RP1210Client` contain a list of `RP1210API` instances that individually load API DLLs for access through Python.
+Used to interact with RP1210 drivers. Once `RP1210API` is initialized with an API name (e.g. `NULN2R32` for NexIQ USB-Link 2), the API's C functions can be accessed through the instance of `RP1210API`. Classes like `RP1210Client` contain a list of `RP1210API` instances that individually load API DLLs for access through Python.
+
+### Class Functions
+
+* `getAPIName() -> str`
+   * Returns API name for this API (e.g. "NULN2R32").
+* `getDLL() -> CDLL`
+   * Returns CDLL object for this RP1210 API. Will return None if loading the DLL was unsuccessful.
+* `loadDLL() -> CDLL`
+   * Loads DLL via `cdll.LoadLibrary()`. This function is called in `getDLL()` if the DLL hasn't been loaded yet.
+* `isValid()`
+   * Returns True if DLL loaded successfully, False if not. Will call `loadDLL()` if the DLL hasn't been loaded yet.
+* `conformsToRP1210C()`
+   * Will return False if RP1210C functions failed to load.
+* `setDLL(dll : CDLL)`
+   * Replaces the currently loaded CDLL with a new CDLL. 
 
 ### RP1210 Functions
 #### `ClientConnect`
